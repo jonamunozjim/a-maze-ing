@@ -1,6 +1,9 @@
 from mazegen import MazeConfig
 
-def maze_visualizer(maze_grid: list[list[int]], config: MazeConfig) -> None:
+def maze_visualizer(maze_grid: list[list[int]],
+                    config: MazeConfig,
+                    solution_str: str
+) -> None:
     
     # Bitmask for each cardinal directions
     NORTH: int = 1  # 0001
@@ -44,9 +47,18 @@ def maze_visualizer(maze_grid: list[list[int]], config: MazeConfig) -> None:
     visual_grid[2 * config.entry[1] + 1][2 * config.entry[0] + 1] = "S"
     visual_grid[2 * config.exit[1] + 1][2 * config.exit[0] + 1] = "F"
 
-    # Add solution path
+    # Add solution path. Current_pos[0]:X, Current_pos[1]: Y
 
-    
+    current_pos: list[int] = [config.entry[0], config.entry[1]] 
+    for c in solution_str:
+        if "N" in c:
+            current_pos[1] -= 1
+        elif "S" in c: current_pos[1] += 1
+        elif "E" in c: current_pos[0] += 1
+        elif "W" in c: current_pos[0] -= 1
+        if "F" not in visual_grid[2 * current_pos[1] + 1][2 * current_pos[0] + 1]:
+            visual_grid[2 * current_pos[1] + 1][2 * current_pos[0] + 1] = "o"
+
     # Print grid
     for row in visual_grid:
         for cell in row:

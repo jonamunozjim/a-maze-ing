@@ -5,6 +5,26 @@ if os.name == "nt":
 else:
     import termios, tty
 
+def get_key() -> str:
+    #Manual input
+    if not sys.stdin.isatty():
+        player_input = input("Add direction followed by enter "
+                            "(W,A,S,D) or 'exit' to finish\n."
+                            "Action: ").lower()
+    # Here windows/OS
+    elif os.name == "nt":
+        player_input = msvcrt.getwch().lower()
+            
+    else:
+        fd = sys.stdin.fileno()
+        old_term_settings = termios.tcgetattr(fd)
+        try:
+            tty.setcbreak(fd)
+            player_input = sys.stdin.read(1).lower()
+        finally:
+            termios.tcsetattr(fd, termios.TCSADRAIN, old_term_settings)
+    return player_input
+
 
 def print_grid(visual_grid: list[list[str]], wall_color: str) -> None:
     for row in visual_grid:
@@ -32,9 +52,10 @@ def print_grid(visual_grid: list[list[str]], wall_color: str) -> None:
             print(f"\033[{color}m{cell}\033[0m", end="")
         print("")
     if wall_color == "5;92":
-        print("\nCongratulations! You did it :)")
-        input("Press any key to continue.")
-
+        print("\nCongratulations! You did it :)\n"
+              "Press any key to continue.")
+        get_key()
+        print("\033[H")
 
 def maze_visualizer(maze_grid: list[list[int]],
                     config: MazeConfig,
@@ -110,25 +131,8 @@ def maze_visualizer(maze_grid: list[list[int]],
     player: list[int] = [config.entry[0], config.entry[1]]
     is_movement = False
     while playable:
-
-            #Manual input
-            if not sys.stdin.isatty():
-                player_input = input("Add direction followed by enter "
-                                     "(W,A,S,D) or 'exit' to finish\n."
-                                     "Action: ").lower()
-            # Here windows/OS
-            elif os.name == "nt":
-                player_input = msvcrt.getwch().lower()
             
-            else:
-                fd = sys.stdin.fileno()
-                old_term_settings = termios.tcgetattr(fd)
-                try:
-                    tty.setcbreak(fd)
-                    player_input = sys.stdin.read(1).lower()
-                finally:
-                    termios.tcsetattr(fd, termios.TCSADRAIN, old_term_settings)
-
+            player_input = get_key()
             #Restore value before modify the cell with player value
             prev_player_x = player[0]
             prev_player_y = player[1]
@@ -160,7 +164,7 @@ def maze_visualizer(maze_grid: list[list[int]],
                  player[1] -= 1
                  is_movement = True
 
-            elif player_input == "exit":
+            elif player_input == "0":
                 playable = False
             
             # Write player symbol and backup previous value
@@ -174,6 +178,9 @@ def maze_visualizer(maze_grid: list[list[int]],
                     wall_color = "5;92"
                     playable = False
                     print_grid(visual_grid, "5;92")
+
                 else:
-                    print("Press W,A,S,D")
                     print_grid(visual_grid, wall_color)
+                    print("Press W,A,S,D")
+            if player_input == "0":
+                print("\033[H")

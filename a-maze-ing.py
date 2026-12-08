@@ -33,12 +33,12 @@ if __name__ == "__main__":
 
         maze_visualizer(maze_grid, config, solution_str,
                         show_solution, wall_color, playable)
-
+        playable = False
         print("=== A-Maze-ing ===\n"
               "1. Re-generate a new maze\n"
               "2. Show / hide the shortest path\n"
               "3. Rotate the wall colours\n"
-              "4. Let's Play!\n"
+              "4. Let's Play! :)\n"
               "5. Quit\n"
               )
         selection = input("Select an option: ")

@@ -1,6 +1,9 @@
 from mazegen import MazeConfig
 import sys, os
-import msvcrt, termios, tty
+if os.name == "nt":
+    import msvcrt
+else:
+    import termios, tty
 
 
 def print_grid(visual_grid: list[list[str]], wall_color: str) -> None:
@@ -164,7 +167,7 @@ def maze_visualizer(maze_grid: list[list[int]],
             if is_movement:
                 prev_cell = visual_grid[2 * player[1] + 1][2 * player[0] + 1]
                 visual_grid[2 * player[1] + 1][2 * player[0] + 1] = "■"
-                print("\033[2J\033[H")
+                print("\033[H")
 
                 if prev_cell == "F":
                     prev_wall_color = wall_color
@@ -172,4 +175,5 @@ def maze_visualizer(maze_grid: list[list[int]],
                     playable = False
                     print_grid(visual_grid, "5;92")
                 else:
+                    print("Press W,A,S,D")
                     print_grid(visual_grid, wall_color)

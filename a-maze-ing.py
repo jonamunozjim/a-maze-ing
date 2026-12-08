@@ -38,7 +38,7 @@ if __name__ == "__main__":
               "1. Re-generate a new maze\n"
               "2. Show / hide the shortest path\n"
               "3. Rotate the wall colours\n"
-              "4. Let's Play!"
+              "4. Let's Play!\n"
               "5. Quit\n"
               )
         selection = input("Select an option: ")

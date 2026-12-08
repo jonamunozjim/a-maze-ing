@@ -1,4 +1,36 @@
 from mazegen import MazeConfig
+import sys, os
+import msvcrt, termios, tty
+
+
+def print_grid(visual_grid: list[list[str]], wall_color: str) -> None:
+    for row in visual_grid:
+        for cell in row:
+            reset_color =  "0"
+            start_color = "37"
+            finish_color = "32"
+            path_color = "96"
+            color_42 = "32"
+            player_color = "93"
+            if cell == "█":
+                color = wall_color
+            elif cell == "S":
+                color = start_color
+            elif cell == "F":
+                color = finish_color
+            elif cell == "o":
+                color = path_color
+            elif cell == "#":
+                color = color_42
+            elif cell == "■":
+                color = player_color
+            else:
+                color = "0"
+            print(f"\033[{color}m{cell}\033[0m", end="")
+        print("")
+    if wall_color == "5;92":
+        print("\nCongratulations! You did it :)")
+        input("Press any key to continue.")
 
 
 def maze_visualizer(maze_grid: list[list[int]],
@@ -69,26 +101,75 @@ def maze_visualizer(maze_grid: list[list[int]],
                         visual_grid[2 * current_pos[1] + 1][2 * current_pos[0] + 1] = "·"
 
     # Print grid
-    for row in visual_grid:
-        for cell in row:
-            reset_color =  "0"
-            start_color = "37"
-            finish_color = "32"
-            path_color = "96"
-            color_42 = "32"
-            if cell == "█":
-                color = wall_color
-            elif cell == "S":
-                color = start_color
-            elif cell == "F":
-                color = finish_color
-            elif cell == "o":
-                color = path_color
-            elif cell == "#":
-                color = color_42
+    print_grid(visual_grid, wall_color)
+
+    # Playable module
+    player: list[int] = [config.entry[0], config.entry[1]]
+    is_movement = False
+    while playable:
+
+            #Manual input
+            if not sys.stdin.isatty():
+                player_input = input("Add direction followed by enter "
+                                     "(W,A,S,D) or 'exit' to finish\n."
+                                     "Action: ").lower()
+            # Here windows/OS
+            elif os.name == "nt":
+                player_input = msvcrt.getwch().lower()
+            
             else:
-                color = "0"
-            print(f"\033[{color}m{cell}\033[0m", end="")
-        print("")
-    if playable:
-        player: list[int] = [config.entry[0], config.entry[1]]
+                fd = sys.stdin.fileno()
+                old_term_settings = termios.tcgetattr(fd)
+                try:
+                    tty.setcbreak(fd)
+                    player_input = sys.stdin.read(1).lower()
+                finally:
+                    termios.tcsetattr(fd, termios.TCSADRAIN, old_term_settings)
+
+            #Restore value before modify the cell with player value
+            prev_player_x = player[0]
+            prev_player_y = player[1]
+            if is_movement:
+                visual_grid[2 * prev_player_y + 1][2 * prev_player_x + 1] = prev_cell
+                is_movement = False
+
+            #if input = east
+            if player_input == "d":
+                if player[0] + 1 < config.width and not (maze_grid[player[1]][player[0] + 1] & WEST):
+                        player[0] += 1
+                        is_movement = True
+            # if input = west
+            elif player_input == "a":
+                if player[0] - 1 >= 0 and not (maze_grid[player[1]][player[0] - 1] & EAST):
+                 player[0] -= 1
+                 is_movement = True
+
+
+            #if input = south
+            elif player_input == "s":
+                if player[1] + 1 < config.height and not (maze_grid[player[1] + 1][player[0]] & NORTH):
+                 player[1] += 1
+                 is_movement = True
+
+            # if input = north
+            elif player_input == "w":
+                if player[1] - 1 >= 0 and not (maze_grid[player[1] - 1][player[0]] & SOUTH):
+                 player[1] -= 1
+                 is_movement = True
+
+            elif player_input == "exit":
+                playable = False
+            
+            # Write player symbol and backup previous value
+            if is_movement:
+                prev_cell = visual_grid[2 * player[1] + 1][2 * player[0] + 1]
+                visual_grid[2 * player[1] + 1][2 * player[0] + 1] = "■"
+                print("\033[2J\033[H")
+
+                if prev_cell == "F":
+                    prev_wall_color = wall_color
+                    wall_color = "5;92"
+                    playable = False
+                    print_grid(visual_grid, "5;92")
+                else:
+                    print_grid(visual_grid, wall_color)

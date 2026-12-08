@@ -1,8 +1,11 @@
 from mazegen import MazeConfig
 
+
 def maze_visualizer(maze_grid: list[list[int]],
                     config: MazeConfig,
-                    solution_str: str
+                    solution_str: str,
+                    show_solution: bool,
+                    wall_color: str
 ) -> None:
     
     # Bitmask for each cardinal directions
@@ -47,26 +50,26 @@ def maze_visualizer(maze_grid: list[list[int]],
     visual_grid[2 * config.entry[1] + 1][2 * config.entry[0] + 1] = "S"
     visual_grid[2 * config.exit[1] + 1][2 * config.exit[0] + 1] = "F"
 
-    # Add solution path. Current_pos[0]:X, Current_pos[1]: Y
 
-    current_pos: list[int] = [config.entry[0], config.entry[1]] 
-    for c in solution_str:
-        # Store current pos as prev for intermediate space
-        prev_x = current_pos[0]
-        prev_y = current_pos[1]
-        if "N" in c:
-            current_pos[1] -= 1
-        elif "S" in c: current_pos[1] += 1
-        elif "E" in c: current_pos[0] += 1
-        elif "W" in c: current_pos[0] -= 1
-        visual_grid[prev_y + current_pos[1] + 1][prev_x + current_pos[0] + 1] = "o"
-        if "F" not in visual_grid[2 * current_pos[1] + 1][2 * current_pos[0] + 1]:
-            visual_grid[2 * current_pos[1] + 1][2 * current_pos[0] + 1] = "o"
+    # Add solution path. Current_pos[0]:X, Current_pos[1]: Y
+    if show_solution:
+        current_pos: list[int] = [config.entry[0], config.entry[1]] 
+        for c in solution_str:
+                # Store current pos as prev for intermediate space
+                prev_x = current_pos[0]
+                prev_y = current_pos[1]
+                if "N" in c:
+                        current_pos[1] -= 1
+                elif "S" in c: current_pos[1] += 1
+                elif "E" in c: current_pos[0] += 1
+                elif "W" in c: current_pos[0] -= 1
+                visual_grid[prev_y + current_pos[1] + 1][prev_x + current_pos[0] + 1] = "·"
+                if "F" not in visual_grid[2 * current_pos[1] + 1][2 * current_pos[0] + 1]:
+                        visual_grid[2 * current_pos[1] + 1][2 * current_pos[0] + 1] = "·"
 
     # Print grid
     for row in visual_grid:
         for cell in row:
-            wall_color = "33"
             reset_color =  "0"
             start_color = "37"
             finish_color = "32"

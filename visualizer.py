@@ -5,7 +5,8 @@ def maze_visualizer(maze_grid: list[list[int]],
                     config: MazeConfig,
                     solution_str: str,
                     show_solution: bool,
-                    wall_color: str
+                    wall_color: str,
+                    playable: bool
 ) -> None:
     
     # Bitmask for each cardinal directions
@@ -89,3 +90,5 @@ def maze_visualizer(maze_grid: list[list[int]],
                 color = "0"
             print(f"\033[{color}m{cell}\033[0m", end="")
         print("")
+    if playable:
+        pass

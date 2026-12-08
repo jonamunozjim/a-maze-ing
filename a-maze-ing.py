@@ -9,6 +9,7 @@ if __name__ == "__main__":
     wall_color = 33
     show_solution = False
     regenerate = False
+    playable = False
     selection = "0"
 
     # Generating maze variables:
@@ -18,10 +19,10 @@ if __name__ == "__main__":
     solution_str = generator.solve()
     write_output(maze_grid, config, solution_str)
     maze_visualizer(maze_grid, config, solution_str,
-                    show_solution, wall_color)
+                    show_solution, wall_color, playable)
 
     # Selection menu
-    while "4" not in selection:
+    while "5" not in selection:
         print("\033[2J\033[H")
 
         if "1" in selection:
@@ -31,7 +32,7 @@ if __name__ == "__main__":
             write_output(maze_grid, config, solution_str)
 
         maze_visualizer(maze_grid, config, solution_str,
-                        show_solution, wall_color)
+                        show_solution, wall_color, playable)
 
         print("=== A-Maze-ing ===\n"
               "1. Re-generate a new maze\n"
@@ -44,3 +45,5 @@ if __name__ == "__main__":
             show_solution = not show_solution
         if "3" in selection:
             wall_color = str(random.randint(31, 35))
+        if "4" in selection:
+            playable = True

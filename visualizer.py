@@ -91,4 +91,4 @@ def maze_visualizer(maze_grid: list[list[int]],
             print(f"\033[{color}m{cell}\033[0m", end="")
         print("")
     if playable:
-        pass
+        player: list[int] = [config.entry[0], config.entry[1]]

@@ -17,7 +17,7 @@ def main() -> None:
     write_output(maze_grid, config, solution_str)
 
     # 4. Mostrar la representación visual en consola
-    maze_visualizer(maze_grid, config)
+    maze_visualizer(maze_grid, config, solution_str)
 
 
 if __name__ == "__main__":

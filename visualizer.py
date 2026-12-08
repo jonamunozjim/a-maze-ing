@@ -51,16 +51,38 @@ def maze_visualizer(maze_grid: list[list[int]],
 
     current_pos: list[int] = [config.entry[0], config.entry[1]] 
     for c in solution_str:
+        # Store current pos as prev for intermediate space
+        prev_x = current_pos[0]
+        prev_y = current_pos[1]
         if "N" in c:
             current_pos[1] -= 1
         elif "S" in c: current_pos[1] += 1
         elif "E" in c: current_pos[0] += 1
         elif "W" in c: current_pos[0] -= 1
+        visual_grid[prev_y + current_pos[1] + 1][prev_x + current_pos[0] + 1] = "o"
         if "F" not in visual_grid[2 * current_pos[1] + 1][2 * current_pos[0] + 1]:
             visual_grid[2 * current_pos[1] + 1][2 * current_pos[0] + 1] = "o"
 
     # Print grid
     for row in visual_grid:
         for cell in row:
-            print(cell, end="")
+            wall_color = "33"
+            reset_color =  "0"
+            start_color = "37"
+            finish_color = "32"
+            path_color = "96"
+            color_42 = "32"
+            if cell == "█":
+                color = wall_color
+            elif cell == "S":
+                color = start_color
+            elif cell == "F":
+                color = finish_color
+            elif cell == "o":
+                color = path_color
+            elif cell == "#":
+                color = color_42
+            else:
+                color = "0"
+            print(f"\033[{color}m{cell}\033[0m", end="")
         print("")

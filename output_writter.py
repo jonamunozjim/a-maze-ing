@@ -1,0 +1,24 @@
+from mazegen import MazeConfig
+
+
+def write_output(maze_grid: list[list[int]],
+                 config: MazeConfig,
+                 solution_str: str
+                 ) -> None:
+    maze_hex: list[str] = []
+    # Convert grid to HEX
+    for row in maze_grid:
+        hex_line = ""
+        for cell in row:
+            hex_line += f"{cell:X}"
+        maze_hex.append(hex_line)
+
+    with open(config.output_file, "w") as file:
+        for row in maze_hex:
+            file.write(f"{row}\n")
+        file.write("\n"
+                   f"{config.entry[0]},{config.entry[1]}    # entry (x, y)\n"
+                   f"{config.exit[0]},{config.exit[1]}      # exit  (x, y)\n"
+                   f"{solution_str}"
+                   )
+    return

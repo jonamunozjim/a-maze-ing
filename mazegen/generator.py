@@ -2,16 +2,18 @@
 
 
 import random
+from collections import deque
+from .models import MazeConfig
 
-
-class MazeConfig():
-    """Defining the expected attributes of the input dataclass."""
-    width: int
-    heigth: int
-    entry: tuple[int, int]
-    exit: tuple[int, int]
-    perfect: bool
-    seed: int | str | None
+# This is the original class. To be removed.
+# class MazeConfig():
+#     """Defining the expected attributes of the input dataclass."""
+#     width: int
+#     heigth: int
+#     entry: tuple[int, int]
+#     exit: tuple[int, int]
+#     perfect: bool
+#     seed: int | str | None
 
 
 # Bitmask for each cardinal directions
@@ -107,7 +109,7 @@ class MazeGenerator:
             (1, 2), (2, 2), (3, 2),
         ]
 
-        cells_42 = set[tuple[int, int]] = set()
+        cells_42: set[tuple[int, int]] = set()
         for dx, dy in offsets_42:
             nx, ny = center_x + dx, center_y + dy
             if (nx, ny) == self.entry or (nx, ny) == self.exit:
@@ -219,7 +221,7 @@ class MazeGenerator:
             dirs = list(DIRECTIONS.keys())
             random.shuffle(dirs)
             for d in dirs:
-                if self._try_open_wall(px. py, d):
+                if self._try_open_wall(px, py, d):
                     break
         # try open extra loops with random cells (1/6 of the total cells)
         loop_attempts: int = max(1, (self.width * self.height) // 6)
@@ -234,9 +236,9 @@ class MazeGenerator:
         """Find the shortest path solution for the maze unsing BFS.
         return: String with the directions('ESEENNE...')
         """
-        queue: list[tuple[int, int, str]] = [
+        queue: deque[tuple[int, int, str]] = deque([
             (self.entry[0], self.entry[1], "")
-        ]
+        ])
         seen: set[tuple[int, int]] = {self.entry}
 
         while queue:

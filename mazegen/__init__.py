@@ -1,3 +1,4 @@
-from .generator import MazeGenerator, MazeConfig
+from .generator import MazeGenerator
+from .models import MazeConfig
 
 __all__ = ["MazeConfig", "MazeGenerator"]

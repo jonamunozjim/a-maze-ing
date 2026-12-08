@@ -1,0 +1,54 @@
+from mazegen import MazeConfig
+
+def maze_visualizer(maze_grid: list[list[int]], config: MazeConfig) -> None:
+    
+    # Bitmask for each cardinal directions
+    NORTH: int = 1  # 0001
+    EAST: int = 2  # 0010
+    SOUTH: int = 4  # 0100
+    WEST: int = 8  # 1000
+    ALL_WALLS: int = 15  # 1111
+
+    visual_grid: list[list[str]] = []
+
+    # sprite_cell: dict[str, str] = {"X": "█", "O": " "}
+
+    # Fill complete walls grid
+    for y in range(0, 2 * config.height + 1):
+        row_visual: list[str] = []
+        for x in range(0, 2 * config.width + 1):
+            row_visual.append("█")
+        visual_grid.append(row_visual)
+
+    # Remove walls based on maze_grid
+    for y in range(0, config.height):
+        for x in range(0, config.width):
+            cell = maze_grid[y][x]
+            cy = 2 * y + 1
+            cx = 2 * x + 1
+            visual_grid[cy][cx] = " "
+
+            if not cell & NORTH:
+                visual_grid[cy-1][cx] = " "
+
+            if not cell & EAST:
+                visual_grid[cy][cx + 1] = " "
+
+            if not cell & SOUTH:
+                visual_grid[cy + 1][cx] = " "
+
+            if not cell & WEST:
+                visual_grid[cy][cx - 1] = " "
+
+    # Add entry and exit into visual_grid:
+    visual_grid[2 * config.entry[1] + 1][2 * config.entry[0] + 1] = "S"
+    visual_grid[2 * config.exit[1] + 1][2 * config.exit[0] + 1] = "F"
+
+    # Add solution path
+
+    
+    # Print grid
+    for row in visual_grid:
+        for cell in row:
+            print(cell, end="")
+        print("")

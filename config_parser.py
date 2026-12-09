@@ -1,7 +1,8 @@
 from mazegen import MazeConfig
 
 
-def config_parser(path: str = "config.txt") -> MazeConfig:
+def config_parser(path: str = "config.txt",
+                  manual_input: bool = False) -> MazeConfig:
     """
     Check output.txy and return a dict with key, value
 
@@ -18,19 +19,31 @@ def config_parser(path: str = "config.txt") -> MazeConfig:
                       "EXIT", "OUTPUT_FILE", "PERFECT")
     optional_keys = ("SEED",)
 
-    with open(path, "r") as file_config:
-        for line in file_config:
-            line = line.strip()
-            if line and not line.startswith("#"):
-                if "#" in line:
-                    raise ValueError("Error: in-line are not accepted")
-                if "=" not in line:
-                    raise ValueError("Error: line does not contain '='")
-                key, value = line.split("=", 1)
-                if key.strip() in maze_data:
-                    raise ValueError(f"Error: duplicated '{key}'"
-                                     f"in config.txt")
-                maze_data[key.strip()] = value.strip()
+    if manual_input:
+        maze_data["WIDTH"] = input("Add width (int): ")
+        maze_data["HEIGHT"] = input("Add height (int): ")
+        maze_data["ENTRY"] = input("Add Entry (int, int): ")
+        maze_data["EXIT"] = input("Add Exit (int, int): ")
+        maze_data["OUTPUT_FILE"] = input("Add Outputfile (str *.txt): ")
+        maze_data["PERFECT"] = input("Add Perfect "
+                                     "(bool: True/False): ").lower()
+        value_seed = input("(Optional) Add Seed (int or keep empty): ").lower()
+        if value_seed:
+            maze_data["SEED"] = value_seed
+    else:
+        with open(path, "r") as file_config:
+            for line in file_config:
+                line = line.strip()
+                if line and not line.startswith("#"):
+                    if "#" in line:
+                        raise ValueError("Error: in-line are not accepted")
+                    if "=" not in line:
+                        raise ValueError("Error: line does not contain '='")
+                    key, value = line.split("=", 1)
+                    if key.strip() in maze_data:
+                        raise ValueError(f"Error: duplicated '{key}'"
+                                         f"in config.txt")
+                    maze_data[key.strip()] = value.strip()
 
     # Check if all mandatory items are in config txt file
     for item in mandatory_keys:

@@ -5,17 +5,6 @@ import random
 from collections import deque
 from .models import MazeConfig
 
-# This is the original class. To be removed.
-# class MazeConfig():
-#     """Defining the expected attributes of the input dataclass."""
-#     width: int
-#     heigth: int
-#     entry: tuple[int, int]
-#     exit: tuple[int, int]
-#     perfect: bool
-#     seed: int | str | None
-
-
 # Bitmask for each cardinal directions
 NORTH: int = 1  # 0001
 EAST: int = 2  # 0010
@@ -96,8 +85,8 @@ class MazeGenerator:
         center_y = self.height // 2
         offsets_42: list[tuple[int, int]] = [
             # '4'
-            (-3, -2), (-1, -2),
-            (-3, -1), (-1, -1),
+            (-3, -2),
+            (-3, -1),
             (-3, 0), (-2, 0), (-1, 0),
             (-1, 1),
             (-1, 2),

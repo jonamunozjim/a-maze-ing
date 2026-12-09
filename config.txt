@@ -1,6 +1,6 @@
 #Example file
 WIDTH=20
-HEIGHT=10
+HEIGHT=20
 ENTRY=0,0
 EXIT=6,4
 OUTPUT_FILE=maze.txt

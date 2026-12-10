@@ -17,8 +17,8 @@ def write_output(maze_grid: list[list[int]],
         for hex_row in maze_hex:
             file.write(f"{hex_row}\n")
         file.write("\n"
-                   f"{config.entry[0]},{config.entry[1]}    # entry (x, y)\n"
-                   f"{config.exit[0]},{config.exit[1]}      # exit  (x, y)\n"
+                   f"{config.entry[0]},{config.entry[1]}\n"
+                   f"{config.exit[0]},{config.exit[1]}\n"
                    f"{solution_str}"
                    )
     return

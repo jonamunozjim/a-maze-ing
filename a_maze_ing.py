@@ -29,7 +29,13 @@ if __name__ == "__main__":
 
     # Generating maze variables:
     try:
-        config = config_parser("config.txt")
+        if len(sys.argv) < 2:
+            raise Exception("Too few arguments: "
+                            "Usage 'python3 a_maze_ing.py config.txt'")
+        if len(sys.argv) > 2:
+            raise Exception("Too many arguments: "
+                            "Usage 'python3 a_maze_ing.py config.txt'")
+        config = config_parser(sys.argv[1])
         default_perfect = config.perfect
         generator = MazeGenerator(config)
         maze_grid = generator.generate()

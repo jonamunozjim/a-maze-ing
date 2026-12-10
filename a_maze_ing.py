@@ -6,6 +6,17 @@ import random
 from themes import print_theme
 import sys
 
+
+def exit_with_error(error: str) -> int:
+    print("\n=== A-Maze-ing ===\n"
+          "Ops! An error occurred:\n"
+          f"└ {error}\n\n"
+          "Please, solve it and run again."
+          )
+    sys.exit(1)
+
+
+
 if __name__ == "__main__":
     # 1049h hide history of console, 25l hide the text bar
     print("\033[?1049h\033[?25l", end="")
@@ -20,14 +31,15 @@ if __name__ == "__main__":
     # Generating maze variables:
     try:
         config = config_parser("config.txt")
+        default_perfect = config.perfect
         generator = MazeGenerator(config)
         maze_grid = generator.generate()
         solution_str = generator.solve()
         block_42 = generator.blocked_42
         write_output(maze_grid, config, solution_str)
     except Exception as error:
-        print(f"Error: {error}")
-        sys.exit(1)
+        exit_with_error(error)
+
     prompt_menu = (
         "\n=== A-Maze-ing ===\n"
         "1. Re-generate a new maze\n"
@@ -40,16 +52,14 @@ if __name__ == "__main__":
         "Select an option: "
     )
 
+
     # Selection menu
     while "7" not in selection:
         # 033[2J clean all console, [H put the cursor to top left
         print("\033[2J\033[H", end="")
 
         if selection == "1" or selection == "3":
-            try:
-                config = config_parser("config.txt")
-            except Exception as error:
-                print(f"Error: {error}")
+            config.seed = random.randint(0, 999999)
             generator = MazeGenerator(config)
             maze_grid = generator.generate()
             solution_str = generator.solve()

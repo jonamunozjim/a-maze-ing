@@ -2,7 +2,8 @@ from mazegen import MazeConfig
 import random
 
 
-def config_parser(path: str = "config.txt") -> MazeConfig:
+def config_parser(path: str = "config.txt",
+                  man_path_toggle: bool = False) -> MazeConfig:
     """
     Check output.txy and return a dict with key, value
 

@@ -1,8 +1,9 @@
-#Example file
-WIDTH=20
-HEIGHT=20
+# Max recommended WIDTH for playing, 80 (Terminal zoom might be adjusted)
+# Max recommended HEIGHT for playing, 35 (Terminal zoom might be adjusted)
+WIDTH=10
+HEIGHT=10
 ENTRY=0,0
-EXIT=6,4
+EXIT=2,2
 OUTPUT_FILE=maze.txt
-PERFECT=True
-#SEED=42
+PERFECT=False
+# SEED=42

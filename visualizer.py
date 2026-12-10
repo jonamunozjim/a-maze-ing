@@ -1,10 +1,13 @@
 from mazegen import MazeConfig
-import sys, os, time
+import sys
+import os
+import time
 from themes import set_theme
 if os.name == "nt":
     import msvcrt
 else:
-    import termios, tty
+    import termios
+    import tty
 
     def get_key() -> str:
         # Manual input
@@ -27,7 +30,8 @@ else:
                 termios.tcsetattr(fd, termios.TCSADRAIN, old_term_settings)
         return player_input
 
-    def print_grid(visual_grid: list[list[str]], wall_color: str, theme: dict[str, str], color_42: str = "96") -> None:
+    def print_grid(visual_grid: list[list[str]], wall_color: str,
+                   theme: dict[str, str], color_42: str = "96") -> None:
         for row in visual_grid:
             for cell in row:
                 start_color = "37"
@@ -45,7 +49,7 @@ else:
                 elif cell == "42":
                     cell = "██"
                     color = color_42
-                elif cell == ":)":
+                elif cell == theme["pl_icon"]:
                     color = player_color
                 else:
                     color = "0"
@@ -67,7 +71,7 @@ else:
         EAST: int = 2  # 0010
         SOUTH: int = 4  # 0100
         WEST: int = 8  # 1000
-        ALL_WALLS: int = 15  # 1111
+        # ALL_WALLS: int = 15  # 1111
 
         visual_grid: list[list[str]] = []
         theme = set_theme(theme_selection)
@@ -75,7 +79,7 @@ else:
         for y in range(0, 2 * config.height + 1):
             row_visual: list[str] = []
             for x in range(0, 2 * config.width + 1):
-                row_visual.append(theme["wall_icon"])   # ("🧱")
+                row_visual.append(theme["wall_icon"])
             visual_grid.append(row_visual)
 
         # Remove walls based on maze_grid
@@ -99,8 +103,10 @@ else:
                     visual_grid[cy][cx - 1] = "  "
 
         # Add entry and exit into visual_grid:
-        visual_grid[2 * config.entry[1] + 1][2 * config.entry[0] + 1] = theme["entry_icon"] # "🏠"
-        visual_grid[2 * config.exit[1] + 1][2 * config.exit[0] + 1] = theme["exit_icon"] # "🏁"
+        visual_grid[2 * config.entry[1] + 1][
+            2 * config.entry[0] + 1] = theme["entry_icon"]
+        visual_grid[2 * config.exit[1] + 1][
+            2 * config.exit[0] + 1] = theme["exit_icon"]
         # Reserve the cells for 42 block
         for x42, y42 in block_42:
             visual_grid[2 * y42 + 1][2 * x42 + 1] = "42"
@@ -114,12 +120,20 @@ else:
                 prev_y = current_pos[1]
                 if "N" in c:
                     current_pos[1] -= 1
-                elif "S" in c: current_pos[1] += 1
-                elif "E" in c: current_pos[0] += 1
-                elif "W" in c: current_pos[0] -= 1
-                visual_grid[prev_y + current_pos[1] + 1][prev_x + current_pos[0] + 1] = "· "
-                if "F" not in visual_grid[2 * current_pos[1] + 1][2 * current_pos[0] + 1]:
-                    visual_grid[2 * current_pos[1] + 1][2 * current_pos[0] + 1] = "· "
+                elif "S" in c:
+                    current_pos[1] += 1
+                elif "E" in c:
+                    current_pos[0] += 1
+                elif "W" in c:
+                    current_pos[0] -= 1
+                visual_grid[prev_y + current_pos[1] + 1][
+                    prev_x + current_pos[0] + 1] = "· "
+                if (
+                    "F" not in visual_grid[2 * current_pos[1] + 1][
+                        2 * current_pos[0] + 1]
+                ):
+                    visual_grid[2 * current_pos[1] + 1][
+                        2 * current_pos[0] + 1] = "· "
 
         # Print grid
         print_grid(visual_grid, wall_color, theme)
@@ -128,7 +142,8 @@ else:
         player: list[int] = [config.entry[0], config.entry[1]]
         is_movement = False
         if playable:
-            print("+-----------------------------------+\n"
+            prompt = (
+                "+-----------------------------------+\n"
                 "|            How To Play            |\n"
                 "+-----------------------------------+\n"
                 "|                                   |\n"
@@ -139,11 +154,13 @@ else:
                 "|   S / v : Down                    |\n"
                 "|   A / < : Lef                     |\n"
                 "|   D / > : Right                   |\n"
-                "+-----------------------------------+")
+                "+-----------------------------------+"
+            )
+            print(prompt)
         while playable:
             player_input = get_key()
 
-            #Restore value before modify the cell with player value
+            # Restore value before modify the cell with player value
             prev_player_x = player[0]
             prev_player_y = player[1]
             if is_movement:
@@ -152,25 +169,28 @@ else:
 
             # if input = east
             if player_input == "d":
-                if player[0] + 1 < config.width and not (maze_grid[player[1]][player[0] + 1] & WEST):
+                if (player[0] + 1 < config.width
+                        and not (maze_grid[player[1]][player[0] + 1] & WEST)):
                     player[0] += 1
                     is_movement = True
             # if input = west
             elif player_input == "a":
-                if player[0] - 1 >= 0 and not (maze_grid[player[1]][player[0] - 1] & EAST):
+                if (player[0] - 1 >= 0
+                        and not (maze_grid[player[1]][player[0] - 1] & EAST)):
                     player[0] -= 1
                     is_movement = True
 
-
             # if input = south
             elif player_input == "s":
-                if player[1] + 1 < config.height and not (maze_grid[player[1] + 1][player[0]] & NORTH):
+                if (player[1] + 1 < config.height
+                        and not (maze_grid[player[1] + 1][player[0]] & NORTH)):
                     player[1] += 1
                     is_movement = True
 
             # if input = north
             elif player_input == "w":
-                if player[1] - 1 >= 0 and not (maze_grid[player[1] - 1][player[0]] & SOUTH):
+                if (player[1] - 1 >= 0
+                        and not (maze_grid[player[1] - 1][player[0]] & SOUTH)):
                     player[1] -= 1
                     is_movement = True
 
@@ -180,27 +200,48 @@ else:
             # Write player symbol and backup previous value
             if is_movement:
                 prev_cell = visual_grid[2 * player[1] + 1][2 * player[0] + 1]
-                visual_grid[2 * player[1] + 1][2 * player[0] + 1] = theme["pl_icon"] #"■■" #"■"
-                print("\033[H")
+                visual_grid[2 * player[1] + 1][
+                    2 * player[0] + 1] = theme["pl_icon"]  # "■■" #"■"
 
                 if prev_cell == theme["exit_icon"]:
-                    prev_wall_color = wall_color
                     colors42 = ["91", "96", "93", "95", "94"]
                     wall_color = "92"
                     playable = False
+
+                    # Clean the how to play prompt and reset de console
+                    total_lines = len(visual_grid) + len(prompt.splitlines())  # Len + prompt
+                    print(f"\033[{total_lines}A\033[J", end="")
+                    # silence keyboard
+                    if os.name != "nt" and sys.stdin.isatty():
+                        fd = sys.stdin.fileno()
+                        old = termios.tcgetattr(fd)
+                        tty.setcbreak(fd)
+
                     for i in range(15):
-                        print("\033[2J\033[H", end="")
-                        print_grid(visual_grid, wall_color, theme, colors42[i % len(colors42)])
-                        print("\nCongratulations! You did it :)")
-                        # print("Press any key to continue.")
+                        print_grid(visual_grid, wall_color,
+                                   theme, colors42[i % len(colors42)])
+                        print("\nCongratulations! You did it :)", flush=True)
                         time.sleep(0.1)
-                    print("\033[2J\033[H", end="")
+                        print(f"\033[{len(visual_grid) + 2}A", end="")
+                    # remove the console prompt and reactivate keyboard
+                    if os.name == "nt":
+                        while msvcrt.kbhit():
+                            msvcrt.getwch()
+                    elif sys.stdin.isatty():
+                        termios.tcflush(fd, termios.TCIFLUSH)
+                        termios.tcsetattr(fd, termios.TCSADRAIN, old)
                     print_grid(visual_grid, wall_color, theme, "96")
                     print("\nCongratulations! You did it :)")
                     print("Press any key to continue.")
                     get_key()
+                    print(f"\033[{len(visual_grid) + 3}A\033[J", end="")
+                    print_grid(visual_grid, wall_color, theme, "96")
                 else:
+                    total_lines = len(visual_grid) + len(prompt.splitlines())
+                    print(f"\033[{total_lines}A", end="")
                     print_grid(visual_grid, wall_color, theme)
-
+                    print(prompt)
             if player_input == "0":
-                print("\033[H")
+                total_lines = len(visual_grid) + len(prompt.splitlines())
+                print(f"\033[{total_lines}A\033[J", end="")
+                print_grid(visual_grid, wall_color, theme)

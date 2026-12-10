@@ -168,7 +168,8 @@ class MazeGenerator:
         # max-> the top can be max y-2, if y-2 < 0 then its 0 not negative n
         for top_y in range(max(0, y - 2), min(self.height - 2, y + 1)):
             for top_x in range(max(0, x - 2), min(self.width - 2, x + 1)):
-                # this loop search all posible 3x3 and call the function to check walls
+                # this loop search all posible 3x3
+                # and call the function to check walls
                 if self._is_3x3_is_open(top_x, top_y):
                     return True
         return False

@@ -8,6 +8,8 @@ if os.name == "nt":
 else:
     import termios
     import tty
+
+
 def get_key() -> str:
     # Manual input
     if not sys.stdin.isatty():
@@ -27,6 +29,8 @@ def get_key() -> str:
         finally:
             termios.tcsetattr(fd, termios.TCSADRAIN, old_term_settings)
     return player_input
+
+
 def print_grid(visual_grid: list[list[str]], wall_color: str,
                theme: dict[str, str], color_42: str = "96") -> None:
     for row in visual_grid:
@@ -55,6 +59,8 @@ def print_grid(visual_grid: list[list[str]], wall_color: str,
                 color = "0"
             print(f"\033[{color}m{cell}\033[0m", end="")
         print("")
+
+
 def maze_visualizer(maze_grid: list[list[int]],
                     config: MazeConfig,
                     solution_str: str,
@@ -145,13 +151,13 @@ def maze_visualizer(maze_grid: list[list[int]],
             "+-----------------------------------+"
         )
         print(prompt)
+        prev_cell = ""
+
     while playable:
         player_input = get_key()
         # Restore value before modify the cell with player value
-        prev_player_x = player[0]
-        prev_player_y = player[1]
         if is_movement:
-            visual_grid[2 * prev_player_y + 1][2 * prev_player_x + 1] = prev_cell
+            visual_grid[2 * player[1] + 1][2 * player[0] + 1] = prev_cell
             is_movement = False
         # if input = east
         if player_input == "d":
@@ -189,7 +195,8 @@ def maze_visualizer(maze_grid: list[list[int]],
                 wall_color = "92"
                 playable = False
                 # Clean the how to play prompt and reset de console
-                total_lines = len(visual_grid) + len(prompt.splitlines())  # Len + prompt
+                # Len + prompt
+                total_lines = len(visual_grid) + len(prompt.splitlines())
                 print(f"\033[{total_lines}A\033[J", end="")
                 # silence keyboard
                 if os.name != "nt" and sys.stdin.isatty():

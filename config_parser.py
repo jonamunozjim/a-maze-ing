@@ -2,8 +2,7 @@ from mazegen import MazeConfig
 import random
 
 
-def config_parser(path: str = "config.txt",
-                  man_path_toggle: bool = False) -> MazeConfig:
+def config_parser(path: str = "config.txt") -> MazeConfig:
     """
     Check output.txy and return a dict with key, value
 
@@ -11,7 +10,6 @@ def config_parser(path: str = "config.txt",
 
     Return:
     MazeConfig with all needed maze parameters
-
     """
 
     maze_config = MazeConfig()
@@ -19,7 +17,6 @@ def config_parser(path: str = "config.txt",
     mandatory_keys = ("WIDTH", "HEIGHT", "ENTRY",
                       "EXIT", "OUTPUT_FILE", "PERFECT")
     optional_keys = ("SEED",)
-
 
     with open(path, "r") as file_config:
         for line in file_config:
@@ -32,7 +29,7 @@ def config_parser(path: str = "config.txt",
                 key, value = line.split("=", 1)
                 if key.strip() in maze_data:
                     raise ValueError(f"Error: duplicated '{key}'"
-                                 f"in config.txt")
+                                     f"in config.txt")
                 maze_data[key.strip()] = value.strip()
 
     # Check if all mandatory items are in config txt file

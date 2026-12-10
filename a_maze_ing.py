@@ -16,7 +16,6 @@ def exit_with_error(error: str) -> int:
     sys.exit(1)
 
 
-
 if __name__ == "__main__":
     # 1049h hide history of console, 25l hide the text bar
     print("\033[?1049h\033[?25l", end="")
@@ -51,7 +50,6 @@ if __name__ == "__main__":
         "7. Quit\n"
         "Select an option: "
     )
-
 
     # Selection menu
     while "7" not in selection:
@@ -99,8 +97,8 @@ if __name__ == "__main__":
         if selection == "5":
             print("\033[2J\033[H", end="")
             maze_visualizer(maze_grid, config, solution_str,
-                                        show_solution, wall_color, playable,
-                                        block_42, theme_selection)
+                            show_solution, wall_color, playable,
+                            block_42, theme_selection)
             print_theme()
             print("\033[?25h", end="")
             theme_selection = input("Select a theme: ")

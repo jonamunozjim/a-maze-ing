@@ -2,12 +2,12 @@ PYTHON  := python3
 PIP     := $(PYTHON) -m pip
 CONFIG  := config.txt
 MAIN    := a_maze_ing.py
-VENV := .venv
+VENV := venv
 
 .PHONY: install run debug clean lint lint-strict build venv
 
 install:
-	$(PIP) install -e .
+	$(PIP) install -e . flake8 mypy build
 
 run:
 	$(PYTHON) $(MAIN) $(CONFIG)
@@ -21,14 +21,14 @@ clean:
 	find . -type f -name "*.pyc" -delete
 
 lint:
-	flake8 .
+	flake8 . --exclude venv
 	mypy . --warn-return-any --warn-unused-ignores \
 		--ignore-missing-imports --disallow-untyped-defs \
-		--check-untyped-defs
+		--check-untyped-defs --exclude venv
 
 lint-strict:
-	flake8 .
-	mypy . --strict
+	flake8 . --exclude venv
+	mypy . --strict --exclude venv
 
 build:
 	$(PYTHON) -m build
@@ -38,3 +38,4 @@ venv:
 	$(PYTHON) -m venv $(VENV)
 	@echo "Venv created. Activate with:"
 	@echo "		source $(VENV)/bin/activate"
+	@echo "		source $(VENV)/bin/activate.fish [For fish terminal]"

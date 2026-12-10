@@ -6,9 +6,10 @@ build-backend = "setuptools.build_meta"
 name = "mazegen"
 version = "1.0.0"
 description = "Reusable maze generation and solving module"
-readme = "README.md"
+readme = "mazegen/README.md"
 requires-python = ">=3.10"
-license = {file = "LICENSE.md"}
+license = "MIT"
+license-files = ["LICENSE.md"]
 authors = [
     {name = "jmunoz-j", email = "jmunoz-j@student.42malaga.com"},
     {name = "apaniagu", email = "apaniagu@student.42malaga.com"}

@@ -4,6 +4,7 @@ from output_writer import write_output
 from visualizer import maze_visualizer
 import random
 from themes import print_theme
+import sys
 
 if __name__ == "__main__":
     # 1049h hide history of console, 25l hide the text bar
@@ -17,13 +18,16 @@ if __name__ == "__main__":
     theme_selection = "0"
 
     # Generating maze variables:
-    config = config_parser("config.txt")
-    generator = MazeGenerator(config)
-    maze_grid = generator.generate()
-    solution_str = generator.solve()
-    block_42 = generator.blocked_42
-    write_output(maze_grid, config, solution_str)
-
+    try:
+        config = config_parser("config.txt")
+        generator = MazeGenerator(config)
+        maze_grid = generator.generate()
+        solution_str = generator.solve()
+        block_42 = generator.blocked_42
+        write_output(maze_grid, config, solution_str)
+    except Exception as error:
+        print(f"Error: {error}")
+        sys.exit(1)
     prompt_menu = (
         "\n=== A-Maze-ing ===\n"
         "1. Re-generate a new maze\n"
@@ -42,7 +46,10 @@ if __name__ == "__main__":
         print("\033[2J\033[H", end="")
 
         if selection == "1" or selection == "3":
-            config = config_parser("config.txt")
+            try:
+                config = config_parser("config.txt")
+            except Exception as error:
+                print(f"Error: {error}")
             generator = MazeGenerator(config)
             maze_grid = generator.generate()
             solution_str = generator.solve()

@@ -1,0 +1,43 @@
+NAME = a_maze_ing.py
+CONFIG ?= config.txt
+PYTHON = python3
+VENV = .venv
+VENV_PYTHON = $(VENV)/bin/python
+VENV_PIP = $(VENV)/bin/pip
+VENV_FLAKE8 = $(VENV)/bin/flake8
+VENV_MYPY = $(VENV)/bin/mypy
+
+.PHONY: all venv install run debug clean lint lint-strict package
+
+all: run
+
+venv:
+	test -d $(VENV) || $(PYTHON) -m venv $(VENV)
+
+install: venv
+	$(VENV_PIP) install --upgrade pip
+	if [ -f requirements.txt ]; then $(VENV_PIP) install -r requirements.txt; fi
+	$(VENV_PIP) install build flake8 mypy
+
+run: venv
+	$(VENV_PYTHON) $(NAME) $(CONFIG)
+
+debug: venv
+	$(VENV_PYTHON) -m pdb $(NAME) $(CONFIG)
+
+clean:
+	rm -rf __pycache__ .mypy_cache .pytest_cache .ruff_cache build dist *.egg-info
+	find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+	find . -type f -name "*.pyc" -delete 2>/dev/null || true
+
+lint: venv
+	$(VENV_FLAKE8) .
+	$(VENV_MYPY) --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs .
+
+lint-strict: venv
+	$(VENV_FLAKE8) .
+	$(VENV_MYPY) --strict .
+
+package: venv install
+	$(VENV_PYTHON) -m build
+	cp dist/mazegen-*.whl .

@@ -34,7 +34,7 @@ class MazeGenerator:
         self.entry: tuple[int, int] = config.entry
         self.exit: tuple[int, int] = config.exit
         self.perfect: bool = config.perfect
-        self.seed: int | str | None = config.seed
+        self.seed: int | None = config.seed
 
         # Initialize matrix with all walls closed (15 or 1111 in bits)
         self.grid: list[list[int]] = [

@@ -58,7 +58,7 @@ if __name__ == "__main__":
     )
 
     # Selection menu
-    while "7" not in selection:
+    while selection != "7":
         # 033[2J clean all console, [H put the cursor to top left
         print("\033[2J\033[H", end="")
 
@@ -82,7 +82,7 @@ if __name__ == "__main__":
                             block_42, theme_selection)
             selection = "0"
 
-        if "6" not in selection:
+        if selection != "6":
             print(prompt_menu, end="", flush=True)
 
         # show hide cursor on input
@@ -90,7 +90,7 @@ if __name__ == "__main__":
         selection = input()
         print("\033[?25l", end="")
 
-        if "2" in selection:
+        if selection == "2":
             show_solution = not show_solution
 
         if selection == "3":

@@ -7,7 +7,7 @@ from themes import print_theme
 import sys
 
 
-def exit_with_error(error: str) -> int:
+def exit_with_error(error: Exception) -> None:
     print("\n=== A-Maze-ing ===\n"
           "Ops! An error occurred:\n"
           f"└ {error}\n\n"
@@ -20,7 +20,7 @@ if __name__ == "__main__":
     # 1049h hide history of console, 25l hide the text bar
     print("\033[?1049h\033[?25l", end="")
     # Setting variables
-    wall_color = 33
+    wall_color = "33"
     show_solution = False
     regenerate = False
     playable = False

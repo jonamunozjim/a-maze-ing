@@ -12,6 +12,7 @@ else:
 
 def get_key() -> str:
     # Manual input
+    player_input: str = ""
     if not sys.stdin.isatty():
         player_input = input("Add direction followed by enter "
                              "(W,A,S,D) or 'exit' to finish\n."
@@ -67,8 +68,8 @@ def maze_visualizer(maze_grid: list[list[int]],
                     show_solution: bool,
                     wall_color: str,
                     playable: bool,
-                    block_42: tuple[int, int],
-                    theme_selection: str = 0
+                    block_42: set[tuple[int, int]],
+                    theme_selection: str = "0"
                     ) -> None:
     # Bitmask for each cardinal directions
     NORTH: int = 1  # 0001

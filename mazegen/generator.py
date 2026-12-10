@@ -129,7 +129,7 @@ class MazeGenerator:
                     neighbors.append(direction)
 
             if neighbors:
-                direction: str = random.choice(neighbors)
+                direction = random.choice(neighbors)
                 nx, ny = self._carve_passage(x, y, direction)
                 self.visited.add((nx, ny))
                 stack.append((nx, ny))

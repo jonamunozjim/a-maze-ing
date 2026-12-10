@@ -37,7 +37,10 @@ else:
                 start_color = "37"
                 finish_color = "32"
                 path_color = "96"
-                player_color = "43"
+                if theme["pl_icon"] == ":)":
+                    player_color = "43"
+                else:
+                    player_color = "0"
                 if cell == theme["wall_icon"]:
                     color = wall_color
                 elif cell == theme["entry_icon"]:
@@ -129,7 +132,7 @@ else:
                 visual_grid[prev_y + current_pos[1] + 1][
                     prev_x + current_pos[0] + 1] = "· "
                 if (
-                    "F" not in visual_grid[2 * current_pos[1] + 1][
+                    theme["exit_icon"] not in visual_grid[2 * current_pos[1] + 1][
                         2 * current_pos[0] + 1]
                 ):
                     visual_grid[2 * current_pos[1] + 1][

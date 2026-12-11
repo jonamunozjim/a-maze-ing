@@ -103,12 +103,14 @@ def maze_visualizer(maze_grid: list[list[int]],
             ):
                 visual_grid[2 * current_pos[1] + 1][
                     2 * current_pos[0] + 1] = "· "
+
     # Print grid
     print_grid(visual_grid, wall_color, theme)
+
     # Playable module
-    player: list[int] = [config.entry[0], config.entry[1]]
-    is_movement = False
     if playable:
+        player: list[int] = [config.entry[0], config.entry[1]]
+        is_movement = False
         prompt = (
             "+-----------------------------------+\n"
             "|            How To Play            |\n"
@@ -158,6 +160,7 @@ def maze_visualizer(maze_grid: list[list[int]],
                 is_movement = True
         elif player_input == "0":
             playable = False
+
         # Write player symbol and backup previous value
         if is_movement:
             prev_cell = visual_grid[2 * player[1] + 1][2 * player[0] + 1]
@@ -171,11 +174,6 @@ def maze_visualizer(maze_grid: list[list[int]],
                 # Len + prompt
                 total_lines = len(visual_grid) + len(prompt.splitlines())
                 print(f"\033[{total_lines}A\033[J", end="")
-                # silence keyboard
-                #if os.name != "nt" and sys.stdin.isatty():
-                #    fd = sys.stdin.fileno()
-                #    old = termios.tcgetattr(fd)
-                #    tty.setcbreak(fd)
                 old = silence_keyboard()
                 for i in range(15):
                     print_grid(visual_grid, wall_color,
@@ -183,26 +181,16 @@ def maze_visualizer(maze_grid: list[list[int]],
                     print("\nCongratulations! You did it :)", flush=True)
                     time.sleep(0.1)
                     print(f"\033[{len(visual_grid) + 2}A", end="")
-                # remove the console prompt and reactivate keyboard
-                # if os.name == "nt":
-                #    while msvcrt.kbhit():
-                #        msvcrt.getwch()
-                #elif sys.stdin.isatty():
-                #    termios.tcflush(fd, termios.TCIFLUSH)
-                #    termios.tcsetattr(fd, termios.TCSADRAIN, old)
                 restore_silence_keyboard(old)
                 print_grid(visual_grid, wall_color, theme, "96")
                 print("\nCongratulations! You did it :)")
                 print("Press any key to continue.")
                 get_key()
-                print(f"\033[{len(visual_grid) + 3}A\033[J", end="")
-                print_grid(visual_grid, wall_color, theme, "96")
+                playable = False
             else:
                 total_lines = len(visual_grid) + len(prompt.splitlines())
                 print(f"\033[{total_lines}A", end="")
                 print_grid(visual_grid, wall_color, theme)
                 print(prompt)
         if player_input == "0":
-            total_lines = len(visual_grid) + len(prompt.splitlines())
-            print(f"\033[{total_lines}A\033[J", end="")
-            print_grid(visual_grid, wall_color, theme)
+            playable = False

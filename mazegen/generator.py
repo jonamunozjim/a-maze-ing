@@ -50,7 +50,7 @@ class MazeGenerator:
         """
         if self.seed is not None:
             random.seed(self.seed)
-        # 1. REserve the '42' pattern in the center if it fits
+        # 1. Reserve the '42' pattern in the center if it fits
         self._apply_42()
         # 2. Generate the perfect maze (single path)
         self._generate_perfect_maze()
@@ -220,8 +220,20 @@ class MazeGenerator:
             y = random.randrange(self.height)
             direction = random.choice(list(DIRECTIONS.keys()))
             self._try_open_wall(x, y, direction)  # try to open a valid loop
+        # break the dead-ends(3 walls and 1 path)
+        for y in range(self.height):
+            for x in range(self.width):
+                if (x, y) in self.blocked_42:
+                    continue
+                # transform to binary, every 1 is a wall
+                if bin(self.grid[y][x]).count("1") == 3:
+                    dirs = list(DIRECTIONS.keys())
+                    # unsort the directions and try to break 1 wall
+                    random.shuffle(dirs)
+                    for d in dirs:
+                        if self._try_open_wall(x, y, d):
+                            break
 
-    # TODO mejorar el metodo
     def solve(self) -> str:
         """Find the shortest path solution for the maze unsing BFS.
         return: String with the directions('ESEENNE...')

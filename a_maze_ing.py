@@ -9,14 +9,35 @@ from key_input import get_key
 
 
 def exit_with_error(error: Exception) -> None:
+    '''
+    Auxiliary function for errors catching:
+    Inputs:
+       error: Exception catched
+    Outputs: None
+    '''
     print("\n=== A-Maze-ing ===\n"
           "Ops! An error occurred:\n"
           f"└ {error}\n\n"
           "Please, solve it and run again.\n"
-          "Press any key to finish."
-          )
+          "Press any key to finish.", file=sys.stderr)
     get_key()
     sys.exit(1)
+
+
+def print_warning(warning: list[str]) -> None:
+    '''
+    Auxiliary function for warning message catching
+    Inputs:
+       warning: list[str] with warnings catched
+    Output: None
+    '''
+    print("\n=== A-Maze-ing ===\n"
+          "Ops! Some issues detected:")
+    for item in warning:
+        print(f"└ {item}")
+    print("Don't Panic! You can play without 42 pattern.\n"
+          "Press any key to continue.")
+    get_key()
 
 
 if __name__ == "__main__":
@@ -42,6 +63,11 @@ if __name__ == "__main__":
         maze_grid = generator.generate()
         solution_str = generator.solve()
         block_42 = generator.blocked_42
+
+        # Check if there are warnings from generate()
+        if len(generator.warning) > 0:
+            print_warning(generator.warning)
+
         write_output(maze_grid, config, solution_str)
     except Exception as error:
         exit_with_error(error)
@@ -49,7 +75,7 @@ if __name__ == "__main__":
     # Selection menu
     while selection != "7":
         prompt_menu = (
-            f"\n=== A-Maze-ing === Seed {config.seed} "
+            f"\n=== A-Maze-ing === Seed {config.seed} - "
             f"Perfect: {config.perfect}\n"
             "1. Re-generate a new maze\n"
             "2. Show / hide the shortest path\n"
@@ -63,6 +89,7 @@ if __name__ == "__main__":
         # 1049h hide history of console, 25l hide the text bar
         print("\033[?1049h\033[?25l", end="")
         print("\033[2J\033[H", end="")
+
         # Print maze
         if selection == "_start":
             generator = MazeGenerator(config)

@@ -1,5 +1,6 @@
 **/__pycache__/
 maze.txt
+maze_analyzer.py
 output_maze.txt
 .vscode/
 venv/

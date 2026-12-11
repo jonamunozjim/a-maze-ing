@@ -23,7 +23,8 @@ def config_parser(path: str = "config.txt") -> MazeConfig:
             line = line.strip()
             if line and not line.startswith("#"):
                 if "#" in line:
-                    raise ValueError("Error: in-line are not accepted")
+                    raise ValueError("Error: in-line comments "
+                                     "are not accepted")
                 if "=" not in line:
                     raise ValueError("Error: line does not contain '='")
                 key, value = line.split("=", 1)

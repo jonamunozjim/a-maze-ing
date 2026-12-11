@@ -35,6 +35,7 @@ class MazeGenerator:
         self.exit: tuple[int, int] = config.exit
         self.perfect: bool = config.perfect
         self.seed: int | None = config.seed
+        self.warning: list[str] = []
 
         # Initialize matrix with all walls closed (15 or 1111 in bits)
         self.grid: list[list[int]] = [
@@ -48,6 +49,7 @@ class MazeGenerator:
         """Execute the complete maze generation pipeline.
         Return: 2D list of intergers representng cell wall bitmarks.
         """
+        self.warning = []
         if self.seed is not None:
             random.seed(self.seed)
         # 1. Reserve the '42' pattern in the center if it fits
@@ -78,7 +80,9 @@ class MazeGenerator:
     def _apply_42(self) -> None:
         """Reserve a centered '42' using (dx, dy)"""
         if self.width < 9 or self.height < 7:
-            print("Warning: Maze too small for '42' pattern. Skipping")
+            self.warning.append("Warning: Maze too small "
+                                "for '42' pattern. Skipping")
+            # print("Warning: Maze too small for '42' pattern. Skipping")
             return
 
         center_x = self.width // 2
@@ -102,7 +106,9 @@ class MazeGenerator:
         for dx, dy in offsets_42:
             nx, ny = center_x + dx, center_y + dy
             if (nx, ny) == self.entry or (nx, ny) == self.exit:
-                print("Warning: '42' overlaps entry or exit. Skipping")
+                self.warning.append("Warning: '42' overlaps entry "
+                                    "or exit. Skipping")
+                # print("Warning: '42' overlaps entry or exit. Skipping")
                 return
             cells_42.add((nx, ny))
 

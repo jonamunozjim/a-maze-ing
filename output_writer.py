@@ -5,6 +5,14 @@ def write_output(maze_grid: list[list[int]],
                  config: MazeConfig,
                  solution_str: str
                  ) -> None:
+    '''
+    Exports the maze_grid to hex in output_file from config.txt
+    Input:
+       maze_grid: maze generated.
+       config: MazeConfig from config.txt
+       solution_str: solution for maze_grid
+    Output: None
+    '''
     maze_hex: list[str] = []
     # Convert grid to HEX
     for row in maze_grid:

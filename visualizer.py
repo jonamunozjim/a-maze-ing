@@ -6,6 +6,15 @@ from key_input import get_key, silence_keyboard, restore_silence_keyboard
 
 def print_grid(visual_grid: list[list[str]], wall_color: str,
                theme: dict[str, str], color_42: str = "96") -> None:
+    '''
+    Auxiliary function for maze visual generation
+    Inputs:
+      visual_grid: maze grid including walls
+      wall_color: color for wall icon
+      theme: dictionary that includes maze icons
+      color_42: color for "42" pattern
+    Output: None
+    '''
     for row in visual_grid:
         for cell in row:
             start_color = "37"
@@ -43,6 +52,18 @@ def maze_visualizer(maze_grid: list[list[int]],
                     block_42: set[tuple[int, int]],
                     theme_selection: str = "0"
                     ) -> None:
+    '''
+    Print the visual maze in terminal
+    Input:
+      maze_grid: maze generated
+      config: maze config from config.txt and additional user inputs
+      solution_str: solution path
+      wall_color: color for wall in terminal
+      playable: bool that decides if it is playable or not
+      block_42: cells reserved for "42" pattern
+      theme_selection: user input to selec the icon theme.
+    Output: None
+    '''
     # Bitmask for each cardinal directions
     NORTH: int = 1  # 0001
     EAST: int = 2  # 0010
@@ -51,12 +72,14 @@ def maze_visualizer(maze_grid: list[list[int]],
     # ALL_WALLS: int = 15  # 1111
     visual_grid: list[list[str]] = []
     theme = set_theme(theme_selection)
+
     # Fill complete walls grid
     for y in range(0, 2 * config.height + 1):
         row_visual: list[str] = []
         for x in range(0, 2 * config.width + 1):
             row_visual.append(theme["wall_icon"])
         visual_grid.append(row_visual)
+
     # Remove walls based on maze_grid
     for y in range(0, config.height):
         for x in range(0, config.width):
@@ -72,14 +95,17 @@ def maze_visualizer(maze_grid: list[list[int]],
                 visual_grid[cy + 1][cx] = "  "
             if not cell & WEST:
                 visual_grid[cy][cx - 1] = "  "
+
     # Add entry and exit into visual_grid:
     visual_grid[2 * config.entry[1] + 1][
         2 * config.entry[0] + 1] = theme["entry_icon"]
     visual_grid[2 * config.exit[1] + 1][
         2 * config.exit[0] + 1] = theme["exit_icon"]
+
     # Reserve the cells for 42 block
     for x42, y42 in block_42:
         visual_grid[2 * y42 + 1][2 * x42 + 1] = "42"
+
     # Add solution path. Current_pos[0]:X, Current_pos[1]: Y
     if show_solution:
         current_pos: list[int] = [config.entry[0], config.entry[1]]

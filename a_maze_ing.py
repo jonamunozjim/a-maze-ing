@@ -5,14 +5,18 @@ from visualizer import maze_visualizer
 import random
 from themes import print_theme
 import sys
+from key_input import get_key
 
 
 def exit_with_error(error: Exception) -> None:
     print("\n=== A-Maze-ing ===\n"
           "Ops! An error occurred:\n"
           f"└ {error}\n\n"
-          "Please, solve it and run again."
+          "Please, solve it and run again.\n"
+          "Press any key to finish."
           )
+    get_key()
+    print("\033[?1049l\033[?25h", end="")
     sys.exit(1)
 
 
@@ -111,3 +115,4 @@ if __name__ == "__main__":
             print("\033[?25l", end="")
         if selection == "6":
             playable = True
+    print("\033[?1049l\033[?25h", end="")

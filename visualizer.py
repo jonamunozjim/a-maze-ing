@@ -1,35 +1,7 @@
 from mazegen import MazeConfig
-import sys
-import os
 import time
 from themes import set_theme
-if os.name == "nt":
-    import msvcrt
-else:
-    import termios
-    import tty
-
-
-def get_key() -> str:
-    # Manual input
-    player_input: str = ""
-    if not sys.stdin.isatty():
-        player_input = input("Add direction followed by enter "
-                             "(W,A,S,D) or 'exit' to finish\n."
-                             "Action: ").lower()
-    # Auto-Detect Windows OS
-    elif os.name == "nt":
-        player_input = msvcrt.getwch().lower()
-    # Detect Non-Windows OS
-    else:
-        fd = sys.stdin.fileno()
-        old_term_settings = termios.tcgetattr(fd)
-        try:
-            tty.setcbreak(fd)
-            player_input = sys.stdin.read(1).lower()
-        finally:
-            termios.tcsetattr(fd, termios.TCSADRAIN, old_term_settings)
-    return player_input
+from key_input import get_key, silence_keyboard, restore_silence_keyboard
 
 
 def print_grid(visual_grid: list[list[str]], wall_color: str,
@@ -200,10 +172,11 @@ def maze_visualizer(maze_grid: list[list[int]],
                 total_lines = len(visual_grid) + len(prompt.splitlines())
                 print(f"\033[{total_lines}A\033[J", end="")
                 # silence keyboard
-                if os.name != "nt" and sys.stdin.isatty():
-                    fd = sys.stdin.fileno()
-                    old = termios.tcgetattr(fd)
-                    tty.setcbreak(fd)
+                #if os.name != "nt" and sys.stdin.isatty():
+                #    fd = sys.stdin.fileno()
+                #    old = termios.tcgetattr(fd)
+                #    tty.setcbreak(fd)
+                old = silence_keyboard()
                 for i in range(15):
                     print_grid(visual_grid, wall_color,
                                theme, colors42[i % len(colors42)])
@@ -211,12 +184,13 @@ def maze_visualizer(maze_grid: list[list[int]],
                     time.sleep(0.1)
                     print(f"\033[{len(visual_grid) + 2}A", end="")
                 # remove the console prompt and reactivate keyboard
-                if os.name == "nt":
-                    while msvcrt.kbhit():
-                        msvcrt.getwch()
-                elif sys.stdin.isatty():
-                    termios.tcflush(fd, termios.TCIFLUSH)
-                    termios.tcsetattr(fd, termios.TCSADRAIN, old)
+                # if os.name == "nt":
+                #    while msvcrt.kbhit():
+                #        msvcrt.getwch()
+                #elif sys.stdin.isatty():
+                #    termios.tcflush(fd, termios.TCIFLUSH)
+                #    termios.tcsetattr(fd, termios.TCSADRAIN, old)
+                restore_silence_keyboard(old)
                 print_grid(visual_grid, wall_color, theme, "96")
                 print("\nCongratulations! You did it :)")
                 print("Press any key to continue.")

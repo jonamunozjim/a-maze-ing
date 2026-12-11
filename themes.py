@@ -19,8 +19,7 @@ def set_theme(selection: str = "0") -> dict[str, str]:
 
 
 def print_theme() -> None:
-    print("Select theme (or empty for 1):\n"
-          "1. Retro Terminal\n"
+    print("1. Retro Terminal\n"
           "██S  :)      F██\n\n"
           "2.Galaxy------\n"
           "🌠🌑🚀  🪐🌠\n\n"

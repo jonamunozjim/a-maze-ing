@@ -2,9 +2,7 @@ import os
 import sys
 from typing import Any
 
-if os.name == "nt":
-    import msvcrt
-else:
+if os.name != "nt":
     import termios
     import tty
 

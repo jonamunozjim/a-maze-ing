@@ -25,7 +25,7 @@ if __name__ == "__main__":
     show_solution = False
     regenerate = False
     playable = False
-    selection = "0"
+    selection = "_start"
     theme_selection = "0"
 
     # Generating maze variables:
@@ -64,7 +64,7 @@ if __name__ == "__main__":
         print("\033[?1049h\033[?25l", end="")
         print("\033[2J\033[H", end="")
         # Print maze
-        if selection == "1" or selection == "3":
+        if selection == "_start":
             generator = MazeGenerator(config)
             maze_grid = generator.generate()
             solution_str = generator.solve()
@@ -85,12 +85,15 @@ if __name__ == "__main__":
 
         if selection == "1":
             config.seed = random.randint(0, 999999)
+            selection = "_start"
 
         if selection == "2":
             show_solution = not show_solution
+            selection = "_start"
 
         if selection == "3":
             config.perfect = not config.perfect
+            selection = "_start"
 
         if selection == "4":
             prev = wall_color
@@ -98,26 +101,37 @@ if __name__ == "__main__":
                 wall_color = str(random.randint(31, 36))
 
         if selection == "5":
-            print("\033[2J\033[H", end="")
-            print("\033[?25h", end="")
-            maze_visualizer(maze_grid, config, solution_str,
-                            show_solution, wall_color, playable,
-                            block_42, theme_selection)
-            print(f"\n=== A-Maze-ing === Seed {config.seed} "
-                  f"Perfect: {config.perfect}\n")
-            print_theme()
-            print("Select a theme: \n")
-            theme_selection = get_key()
-            while theme_selection not in ("1", "2", "3"):
-                print("Invalid option.\n Please select a valid theme: ")
+            theme_selection = "0"
+            theme_prompt = "Select a theme: "
+            while theme_selection not in ("123"):
+                print("\033[2J\033[H", end="")
+                print("\033[?25h", end="")
+                maze_visualizer(maze_grid, config, solution_str,
+                                show_solution, wall_color, playable,
+                                block_42, theme_selection)
+                print(f"\n=== A-Maze-ing === Seed {config.seed} "
+                      f"Perfect: {config.perfect}\n")
+                print_theme()
+                print(f"{theme_prompt}")
                 theme_selection = get_key()
-            print("\033[?25l", end="")
+                if theme_selection not in ("1", "2", "3"):
+                    theme_prompt = "Invalid option. " \
+                                   "Please select a valid theme: "
+
         if selection == "6":
             playable = True
-            selection = "0"
+            selection = "_start"
             print("\033[2J\033[H", end="")
             maze_visualizer(maze_grid, config, solution_str,
                             show_solution, wall_color, playable,
                             block_42, theme_selection)
             playable = False
+        if selection not in "1234567" and selection != "_start":
+            print("\033[2J\033[H", end="")
+            print("\033[?25h", end="")
+            print(f"\n=== A-Maze-ing === Seed {config.seed} "
+                  f"Perfect: {config.perfect}\n"
+                  f"Invalid option. Select from 1 to 7.\n"
+                  "Press any key to continue.")
+            get_key()
     print("\033[?1049l\033[?25h", end="")

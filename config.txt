@@ -1,9 +1,9 @@
 # Max recommended WIDTH for playing, 80 (Terminal zoom might be adjusted)
 # Max recommended HEIGHT for playing, 35 (Terminal zoom might be adjusted)
-WIDTH=10
-HEIGHT=10
+WIDTH=15
+HEIGHT=15
 ENTRY=1,3
-EXIT=2,3
+EXIT=2,4
 OUTPUT_FILE=maze.txt
 PERFECT=False
 SEED=42

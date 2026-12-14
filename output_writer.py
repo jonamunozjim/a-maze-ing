@@ -27,6 +27,6 @@ def write_output(maze_grid: list[list[int]],
         file.write("\n"
                    f"{config.entry[0]},{config.entry[1]}\n"
                    f"{config.exit[0]},{config.exit[1]}\n"
-                   f"{solution_str}"
+                   f"{solution_str}\n"
                    )
     return

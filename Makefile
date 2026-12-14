@@ -32,7 +32,8 @@ lint-strict:
 
 build:
 	$(PYTHON) -m build
-	cp dist/mazegen-*.whl .
+	mv dist/mazegen-*.whl .
+	rm -rf dist
 
 venv:
 	$(PYTHON) -m venv $(VENV)

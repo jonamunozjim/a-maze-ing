@@ -172,6 +172,8 @@ class MazeGenerator:
     def _check_3x3(self, x: int, y: int) -> bool:
         """Check if any 3x3 subgrid near (x, y) has no internal walls."""
         # max-> the top can be max y-2, if y-2 < 0 then its 0 not negative n
+        # top can be max the 0,0 and the otherside can be max height, width
+        # range dont include the final number so you need to sum + 1
         for top_y in range(max(0, y - 2), min(self.height - 2, y + 1)):
             for top_x in range(max(0, x - 2), min(self.width - 2, x + 1)):
                 # this loop search all posible 3x3

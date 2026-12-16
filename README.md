@@ -1,5 +1,11 @@
 *This project has been created as part of the 42 curriculum by jmunoz-j, apaniagu.*
 
+<div align="right">
+  <strong>Languages:</strong>
+  <a href="README.md">English</a> ｜ 
+  <a href="README_es.md">Español</a>
+</div>
+
 # A-Maze-Ing
 
 ## Description
